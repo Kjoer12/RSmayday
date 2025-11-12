@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan EMS - Rumah Sakit Mayday</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan variabel CSS */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header dan Navigasi */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--light);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--light);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)), url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #2980b9;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        /* Materi Section */
+        .materi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .materi-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .materi-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .materi-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-header i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-body h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .card-body ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-body ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .card-body ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* Manual Section */
+        .manual-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .manual-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--secondary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .tab-content p {
+            margin-bottom: 1rem;
+        }
+
+        /* Form Tambah Manual */
+        .add-manual-form {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(-20px);
+            transition: var(--transition);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-section p {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animasi */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0;
+                margin-bottom: 0.5rem;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .manual-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                text-align: left;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-ambulance"></i>
+                <h1>EMS Mayday Hospital</h1>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#materi">Materi EMS</a></li>
+                    <li><a href="#manual">Manual Prosedur</a></li>
+                    <li><a href="#tambah-manual">Tambah Manual</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>Panduan Materi Emergency Medical Services</h2>
+            <p>Rumah Sakit Mayday menyediakan panduan lengkap untuk penanganan gawat darurat medis dengan standar tertinggi</p>
+            <a href="#materi" class="btn">Pelajari Materi</a>
+        </div>
+    </section>
+
+    <!-- Materi EMS Section -->
+    <section id="materi">
+        <div class="container">
+            <div class="section-title">
+                <h2>Materi EMS</h2>
+            </div>
+            <div class="materi-grid">
+                <!-- Card 1 -->
+                <div class="materi-card">
+                    <div class="card-header">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Bantuan Hidup Dasar (BHD)</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Panduan lengkap untuk penanganan kegawatdaruratan jantung dan pernapasan</p>
+                        <ul>
+                            <li>Penilaian responsivitas korban</li>
+                            <li>Teknik RJP (Resusitasi Jantung Paru)</li>
+                            <li>Penggunaan AED (Automated External Defibrillator)</li>
+                            <li>Manuver membebaskan jalan napas</li>
+                        </ul>
+                        <button class="btn view-manual-btn" data-category="bhd">Lihat Manual</button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="materi-card">
+                    <div class="card-header">
+                        <i class="fas fa-bone"></i>
+                        <h3>Trauma dan Fraktur</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Penanganan cedera tulang dan jaringan lunak akibat trauma</p>
+                        <ul>
+                            <li>Penilaian trauma (ABCDE approach)</li>
+                            <li>Imobilisasi fraktur dan dislokasi</li>
+                            <li>Penanganan luka dan perdarahan</li>
+                            <li>Teknik pembidaian darurat</li>
+                        </ul>
+                        <button class="btn view-manual-btn" data-category="trauma">Lihat Manual</button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="materi-card">
+                    <div class="card-header">
+                        <i class="fas fa-allergies"></i>
+                        <h3>Gawat Medis</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Penanganan kondisi medis akut yang mengancam jiwa</p>
+                        <ul>
+                            <li>Serangan jantung dan stroke</li>
+                            <li>Syok anafilaktik</li>
+                            <li>Krisis hipertensi dan diabetes</li>
+                            <li>Keracunan dan overdosis</li>
+                        </ul>
+                        <button class="btn view-manual-btn" data-category="medis">Lihat Manual</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manual Prosedur Section -->
+    <section id="manual">
+        <div class="container">
+            <div class="section-title">
+                <h2>Manual Prosedur</h2>
+            </div>
+            <div class="manual-container">
+                <div class="manual-tabs" id="manual-tabs-container">
+                    <!-- Tab buttons akan di-generate oleh JavaScript -->
+                </div>
+                <div id="manual-content-container">
+                    <!-- Konten manual akan di-generate oleh JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tambah Manual Section -->
+    <section id="tambah-manual">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tambah Manual Baru</h2>
+                <p>Tambahkan manual prosedur baru ke dalam sistem</p>
+            </div>
+            <div class="add-manual-form">
+                <form id="manual-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="manual-title">Judul Manual</label>
+                            <input type="text" id="manual-title" class="form-control" placeholder="Contoh: Prosedur Triage" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="manual-category">Kategori</label>
+                            <select id="manual-category" class="form-control" required>
+                                <option value="">Pilih Kategori</option>
+                                <option value="bhd">Bantuan Hidup Dasar</option>
+                                <option value="trauma">Trauma dan Fraktur</option>
+                                <option value="medis">Gawat Medis</option>
+                                <option value="triage">Triage</option>
+                                <option value="evakuasi">Evakuasi</option>
+                                <option value="komunikasi">Komunikasi</option>
+                                <option value="dokumentasi">Dokumentasi</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="manual-content">Konten Manual</label>
+                        <textarea id="manual-content" class="form-control" placeholder="Tuliskan isi manual prosedur di sini..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="manual-tags">Tag (pisahkan dengan koma)</label>
+                        <input type="text" id="manual-tags" class="form-control" placeholder="Contoh: triage, prioritas, kegawatan">
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Simpan Manual</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal untuk melihat manual -->
+    <div class="modal" id="manual-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Manual Prosedur</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-content">
+                <!-- Konten manual akan dimuat di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <p>Rumah Sakit Mayday merupakan pusat rujukan gawat darurat dengan standar pelayanan tertinggi dan tim EMS yang berpengalaman.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Link Cepat</h3>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#materi">Materi EMS</a></li>
+                        <li><a href="#manual">Manual Prosedur</a></li>
+                        <li><a href="#tambah-manual">Tambah Manual</a></li>
+                        <li><a href="#">Pelatihan EMS</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Kesehatan No. 123, Jakarta</li>
+                        <li><i class="fas fa-phone"></i> (021) 1234-5678</li>
+                        <li><i class="fas fa-envelope"></i> info@maydayhospital.id</li>
+                        <li><i class="fas fa-clock"></i> 24/7 Emergency Services</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Rumah Sakit Mayday. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data manual prosedur (simulasi database)
+        let manuals = [
+            {
+                id: 1,
+                title: "Prosedur Triage",
+                category: "triage",
+                content: `<h4>Kategori Triage:</h4>
+                <ul>
+                    <li><strong>Merah (Segera):</strong> Kondisi mengancam jiwa, membutuhkan penanganan segera</li>
+                    <li><strong>Kuning (Darurat):</strong> Kondisi serius tetapi tidak langsung mengancam jiwa</li>
+                    <li><strong>Hijau (Tidak Darurat):</strong> Kondisi ringan yang dapat ditunda penanganannya</li>
+                    <li><strong>Hitam (Meninggal):</strong> Pasien telah meninggal atau tidak mungkin diselamatkan</li>
+                </ul>
+                <p>Proses triage harus dilakukan secara cepat dan akurat oleh petugas yang terlatih.</p>`,
+                tags: ["triage", "prioritas", "kegawatan"]
+            },
+            {
+                id: 2,
+                title: "Prosedur Evakuasi",
+                category: "evakuasi",
+                content: `<h4>Langkah-langkah Evakuasi:</h4>
+                <ol>
+                    <li>Pastikan keamanan lokasi sebelum melakukan evakuasi</li>
+                    <li>Lakukan stabilisasi kondisi pasien sebelum dipindahkan</li>
+                    <li>Gunakan teknik dan alat evakuasi yang tepat</li>
+                    <li>Koordinasi dengan tim di tempat tujuan</li>
+                    <li>Monitor kondisi pasien selama perjalanan</li>
+                </ol>
+                <p>Selalu prioritaskan keselamatan petugas dan pasien selama proses evakuasi.</p>`,
+                tags: ["evakuasi", "keselamatan", "transportasi"]
+            },
+            {
+                id: 3,
+                title: "Bantuan Hidup Dasar (BHD)",
+                category: "bhd",
+                content: `<h4>Langkah-langkah BHD:</h4>
+                <ol>
+                    <li>Periksa responsivitas korban</li>
+                    <li>Panggil bantuan dan ambil AED</li>
+                    <li>Periksa pernapasan</li>
+                    <li>Lakukan kompresi dada (30:2)</li>
+                    <li>Gunakan AED jika tersedia</li>
+                </ol>
+                <p>Lakukan RJP hingga bantuan datang atau korban menunjukkan tanda-tanda kehidupan.</p>`,
+                tags: ["bhd", "rjp", "aed", "resusitasi"]
+            }
+        ];
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Tab Functionality
+        function initTabs() {
+            const tabsContainer = document.getElementById('manual-tabs-container');
+            const contentContainer = document.getElementById('manual-content-container');
+            
+            // Kosongkan container
+            tabsContainer.innerHTML = '';
+            contentContainer.innerHTML = '';
+            
+            // Buat tab untuk setiap kategori unik
+            const categories = [...new Set(manuals.map(manual => manual.category))];
+            
+            if (categories.length > 0) {
+                // Tambahkan tab "Semua" di awal
+                categories.unshift('semua');
+                
+                categories.forEach((category, index) => {
+                    // Buat tombol tab
+                    const tabBtn = document.createElement('button');
+                    tabBtn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
+                    tabBtn.textContent = getCategoryName(category);
+                    tabBtn.dataset.tab = category;
+                    
+                    tabBtn.addEventListener('click', () => {
+                        // Hapus kelas active dari semua tab
+                        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                        // Tambahkan kelas active ke tab yang diklik
+                        tabBtn.classList.add('active');
+                        // Tampilkan konten yang sesuai
+                        showTabContent(category);
+                    });
+                    
+                    tabsContainer.appendChild(tabBtn);
+                });
+                
+                // Tampilkan konten tab aktif pertama
+                showTabContent('semua');
+            } else {
+                contentContainer.innerHTML = '<p>Belum ada manual prosedur. Silakan tambahkan manual baru.</p>';
+            }
+        }
+
+        function getCategoryName(category) {
+            const categoryNames = {
+                'semua': 'Semua Manual',
+                'bhd': 'Bantuan Hidup Dasar',
+                'trauma': 'Trauma dan Fraktur',
+                'medis': 'Gawat Medis',
+                'triage': 'Triage',
+                'evakuasi': 'Evakuasi',
+                'komunikasi': 'Komunikasi',
+                'dokumentasi': 'Dokumentasi',
+                'lainnya': 'Lainnya'
+            };
+            
+            return categoryNames[category] || category;
+        }
+
+        function showTabContent(category) {
+            const contentContainer = document.getElementById('manual-content-container');
+            contentContainer.innerHTML = '';
+            
+            let filteredManuals = manuals;
+            if (category !== 'semua') {
+                filteredManuals = manuals.filter(manual => manual.category === category);
+            }
+            
+            if (filteredManuals.length > 0) {
+                filteredManuals.forEach(manual => {
+                    const manualElement = document.createElement('div');
+                    manualElement.className = 'tab-content active';
+                    manualElement.innerHTML = `
+                        <h3>${manual.title}</h3>
+                        <div>${manual.content}</div>
+                        <div style="margin-top: 1rem;">
+                            <small><strong>Tag:</strong> ${manual.tags.join(', ')}</small>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn edit-manual-btn" data-id="${manual.id}">Edit</button>
+                            <button class="btn btn-secondary delete-manual-btn" data-id="${manual.id}">Hapus</button>
+                        </div>
+                    `;
+                    contentContainer.appendChild(manualElement);
+                });
+                
+                // Tambahkan event listener untuk tombol edit dan hapus
+                document.querySelectorAll('.edit-manual-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        editManual(id);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-manual-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        deleteManual(id);
+                    });
+                });
+            } else {
+                contentContainer.innerHTML = '<p>Tidak ada manual prosedur dalam kategori ini.</p>';
+            }
+        }
+
+        // Form tambah manual
+        document.getElementById('manual-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('manual-title').value;
+            const category = document.getElementById('manual-category').value;
+            const content = document.getElementById('manual-content').value;
+            const tags = document.getElementById('manual-tags').value.split(',').map(tag => tag.trim());
+            
+            // Buat ID unik
+            const id = manuals.length > 0 ? Math.max(...manuals.map(m => m.id)) + 1 : 1;
+            
+            // Tambahkan manual baru
+            manuals.push({
+                id,
+                title,
+                category,
+                content,
+                tags
+            });
+            
+            // Reset form
+            this.reset();
+            
+            // Perbarui tampilan tab
+            initTabs();
+            
+            // Tampilkan pesan sukses
+            alert('Manual prosedur berhasil ditambahkan!');
+        });
+
+        // Fungsi edit manual
+        function editManual(id) {
+            const manual = manuals.find(m => m.id === id);
+            if (manual) {
+                // Isi form dengan data manual yang akan diedit
+                document.getElementById('manual-title').value = manual.title;
+                document.getElementById('manual-category').value = manual.category;
+                document.getElementById('manual-content').value = manual.content.replace(/<[^>]*>/g, '');
+                document.getElementById('manual-tags').value = manual.tags.join(', ');
+                
+                // Hapus manual lama
+                deleteManual(id, false);
+                
+                // Scroll ke form
+                document.getElementById('tambah-manual').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Fungsi hapus manual
+        function deleteManual(id, showAlert = true) {
+            if (confirm('Apakah Anda yakin ingin menghapus manual ini?')) {
+                manuals = manuals.filter(m => m.id !== id);
+                initTabs();
+                
+                if (showAlert) {
+                    alert('Manual prosedur berhasil dihapus!');
+                }
+            }
+        }
+
+        // Modal functionality
+        const modal = document.getElementById('manual-modal');
+        const closeModal = document.querySelector('.close-modal');
+        
+        // Tutup modal ketika tombol close diklik
+        closeModal.addEventListener('click', function() {
+            modal.classList.remove('active');
+        });
+        
+        // Tutup modal ketika area luar modal diklik
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+        
+        // Tombol lihat manual di kartu materi
+        document.querySelectorAll('.view-manual-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.dataset.category;
+                const categoryManuals = manuals.filter(manual => manual.category === category);
+                
+                if (categoryManuals.length > 0) {
+                    // Tampilkan manual pertama dalam kategori
+                    const manual = categoryManuals[0];
+                    document.getElementById('modal-title').textContent = manual.title;
+                    document.getElementById('modal-content').innerHTML = manual.content;
+                    
+                    // Tampilkan modal
+                    modal.classList.add('active');
+                } else {
+                    alert('Belum ada manual prosedur untuk kategori ini.');
+                }
+            });
+        });
+
+        // Scroll Animation for Materi Cards
+        const materiCards = document.querySelectorAll('.materi-card');
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        materiCards.forEach(card => {
+            observer.observe(card);
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('nav').classList.remove('active');
+                }
+            });
+        });
+
+        // Inisialisasi tabs saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            initTabs();
+        });
+    </script>
+</body>
+</html>
